@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARP — Guia EMS / Médico</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e1a;
+            color: #e0e6f0;
+            min-height: 100vh;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0a2d1a 0%, #1a4a30 50%, #0a2d1a 100%);
+            border-bottom: 3px solid #22c55e;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2322c55e' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(34, 197, 94, 0.5);
+            position: relative;
+        }
+
+        .hero h1 .badge {
+            display: inline-block;
+            background: #22c55e;
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            vertical-align: super;
+            margin-left: 8px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            color: #80c0a0;
+            margin-top: 8px;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .search-container {
+            max-width: 500px;
+            margin: 20px auto 0;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 12px 20px 12px 44px;
+            border: 2px solid #1e5a3a;
+            border-radius: 12px;
+            background: #0a1a10;
+            color: #e0e6f0;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-container input:focus {
+            border-color: #22c55e;
+        }
+
+        .search-container::before {
+            content: '🔍';
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .nav-links a {
+            background: #0a1a10;
+            color: #6abf8a;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #1e3a2a;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover {
+            background: #142a1a;
+            color: #90e0b0;
+            border-color: #22c55e;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #22c55e;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .icon { font-size: 1.5rem; }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            background: #0f1d18;
+            border: 1px solid #1e3a2a;
+            border-radius: 12px;
+            padding: 16px;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            border-color: #22c55e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(34, 197, 94, 0.1);
+        }
+
+        .card .cmd {
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #4ade80;
+            margin-bottom: 4px;
+        }
+
+        .card .desc {
+            color: #7aaa90;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .card .usage {
+            background: #050d0a;
+            border: 1px solid #1e3a2a;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: #86efac;
+        }
+
+        .card .usage::before {
+            content: '💡 ';
+        }
+
+        .key-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .key-table thead th {
+            background: #0f1d18;
+            color: #4ade80;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .key-table tbody tr {
+            border-bottom: 1px solid #1a2a22;
+            transition: background 0.2s;
+        }
+
+        .key-table tbody tr:hover {
+            background: #0f1d18;
+        }
+
+        .key-table td {
+            padding: 10px 16px;
+            font-size: 0.9rem;
+        }
+
+        .key-badge {
+            display: inline-block;
+            background: #1a4a30;
+            color: #86efac;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid #2a6a4a;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-resource { background: #1e3a2033; color: #4ade80; border: 1px solid #2a5a3a; }
+        .tag-shared { background: #3b82f633; color: #93c5fd; border: 1px solid #2a4f8a; }
+
+        .info-box {
+            background: #0f1d18;
+            border: 1px solid #22c55e44;
+            border-left: 4px solid #22c55e;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #80c0a0;
+        }
+
+        .info-box strong {
+            color: #4ade80;
+        }
+
+        .hidden { display: none !important; }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #4a5568;
+            font-size: 0.8rem;
+            border-top: 1px solid #1a2a22;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.6rem; }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>🚑 Guia EMS / Médico <span class="badge">AMBULANCE</span></h1>
+    <p>Comandos e teclas para o emprego de paramédico / ambulância</p>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Buscar comando, tecla ou ação..." oninput="filterAll()">
+    </div>
+</div>
+
+<div class="container">
+
+    <nav class="nav-links">
+        <a href="#exclusivos">Comandos EMS</a>
+        <a href="#compartilhados">Polícia + EMS</a>
+        <a href="#teclas">Teclas & Binds</a>
+        <a href="#sirene">Sirene (Ambulância)</a>
+    </nav>
+
+    <div class="info-box">
+        <strong>Nota:</strong> Os médicos/EMS possuem poucos comandos exclusivos, mas compartilham vários com a polícia (como MDT e dispatch). Além disso, toda a interação de cura e tratamento é feita via <strong>menu radial</strong> e <strong>itens do inventário</strong>.
+    </div>
+
+    <!-- COMANDOS EXCLUSIVOS EMS -->
+    <div class="section" id="exclusivos">
+        <div class="section-title"><span class="icon">💊</span> Comandos Exclusivos EMS</div>
+        <div class="card-grid">
+
+            <div class="card">
+                <div class="cmd">/status [id]</div>
+                <div class="desc">Verificar status de saúde do paciente (vida, armadura, etc.)</div>
+                <div class="usage">/status 5</div>
+            </div>
+
+            <div class="card">
+                <div class="cmd">/heal [id]</div>
+                <div class="desc">Curar o jogador mais próximo</div>
+                <div class="usage">/heal 5</div>
+            </div>
+
+            <div class="card">
+                <div class="cmd">/911e [msg]</div>
+                <div class="desc">Chamada de emergência médica (aparece para EMS)</div>
+                <div class="usage">/911e pessoa caída na rua</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- COMPARTILHADOS -->
+    <div class="section" id="compartilhados">
+        <div class="section-title"><span class="icon">🤝</span> Comandos Compartilhados (Polícia + EMS)</div>
+        <div class="card-grid">
+
+            <div class="card">
+                <div class="cmd">/mdt</div>
+                <div class="desc">Abrir o MDT (Mobile Data Terminal) — também pela tecla K</div>
+                <div class="usage">/mdt</div>
+            </div>
+
+            <div class="card">
+                <div class="cmd">/dispatch</div>
+                <div class="desc">Ativar/desativar notificações de dispatch</div>
+                <div class="usage">/dispatch</div>
+            </div>
+
+            <div class="card">
+                <div class="cmd">/tempodeptr [id] [mins]</div>
+                <div class="desc">Ver/definir tempo de detenção (requer grade ≥ 12)</div>
+                <div class="usage">/tempodeptr 5 60</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- TECLAS -->
+    <div class="section" id="teclas">
+        <div class="section-title"><span class="icon">⌨️</span> Teclas & Binds do EMS</div>
+        <table class="key-table">
+            <thead>
+                <tr>
+                    <th>Tecla</th>
+                    <th>Ação</th>
+                    <th>Contexto</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="key-badge">K</span></td><td>Abrir MDT (Mobile Data Terminal)</td><td>On duty como EMS</td></tr>
+                <tr><td><span class="key-badge">E</span></td><td>Responder ao último dispatch (definir GPS)</td><td>On duty</td></tr>
+                <tr><td><span class="key-badge">O</span></td><td>Abrir menu de dispatch</td><td>On duty</td></tr>
+                <tr><td><span class="key-badge">F1</span></td><td>Menu radial (ações de cura, maca, etc.)</td><td>Geral</td></tr>
+                <tr><td><span class="key-badge">F2</span></td><td>Abrir inventário (medicamentos, kits, etc.)</td><td>Geral</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SIRENE AMBULÂNCIA -->
+    <div class="section" id="sirene">
+        <div class="section-title"><span class="icon">🚨</span> Sirene da Ambulância</div>
+        <div class="info-box">
+            As ambulâncias utilizam o mesmo sistema de sirene que as viaturas policiais (<strong>Renewed-Sirensync</strong>), pois ambos são veículos de emergência (classe 18).
+        </div>
+        <table class="key-table">
+            <thead>
+                <tr>
+                    <th>Tecla</th>
+                    <th>Ação</th>
+                    <th>Resource</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="key-badge">Q</span></td><td>Alternar luzes de emergência</td><td><span class="tag tag-resource">Renewed-Sirensync</span></td></tr>
+                <tr><td><span class="key-badge">E</span></td><td>Buzina da sirene (segurar)</td><td><span class="tag tag-resource">Renewed-Sirensync</span></td></tr>
+                <tr><td><span class="key-badge">R</span></td><td>Mudar tom da sirene (ciclar 1–3)</td><td><span class="tag tag-resource">Renewed-Sirensync</span></td></tr>
+                <tr><td><span class="key-badge">Left Alt</span></td><td>Sirene manual rápida</td><td><span class="tag tag-resource">Renewed-Sirensync</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- DICAS -->
+    <div class="section">
+        <div class="section-title"><span class="icon">💡</span> Dicas para Médicos</div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="cmd">Menu Radial (F1 / Z)</div>
+                <div class="desc">Ao se aproximar de um jogador caído, o menu radial mostrará opções de reanimação, verificar pulso, colocar na maca, etc.</div>
+            </div>
+            <div class="card">
+                <div class="cmd">Itens Médicos</div>
+                <div class="desc">Use o inventário (F2) para acessar kits de primeiros socorros, bandagens, medicamentos e outros itens de tratamento.</div>
+            </div>
+            <div class="card">
+                <div class="cmd">Duty (Entrar em Serviço)</div>
+                <div class="desc">Vá até o hospital e acesse o ponto de duty para entrar/sair de serviço. Muitos comandos só funcionam on duty.</div>
+            </div>
+            <div class="card">
+                <div class="cmd">Chamadas de Emergência</div>
+                <div class="desc">Jogadores usam /911e para chamadas médicas. O dispatch mostrará a localização. Use E para definir GPS até o local.</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    SARP Server — Guia EMS / Médico — Gerado em Fevereiro 2026
+</footer>
+
+<script>
+function filterAll() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('.card').forEach(card => {
+        const text = (card.textContent + ' ' + (card.dataset.search || '')).toLowerCase();
+        card.classList.toggle('hidden', query && !text.includes(query));
+    });
+    document.querySelectorAll('.key-table tbody tr').forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.classList.toggle('hidden', query && !text.includes(query));
+    });
+}
+</script>
+
+</body>
+</html>
